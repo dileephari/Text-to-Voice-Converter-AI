@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Text to Speech Result</title>
+</head>
+<body>
+    <h1>Text to Speech Result</h1>
+    <p><strong>Text:</strong> {{ tts.text }}</p>
+    <p><strong>Created at:</strong> {{ tts.created_at }}</p>
+    <p>
+        <audio controls>
+            <source src="{{ tts.audio_file.url }}" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </p>
+    <p><a href="{{ tts.audio_file.url }}" download>Download MP3</a></p>
+</body>
+</html>

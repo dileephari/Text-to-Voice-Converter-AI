@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Processing...</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 100px;
+        }
+        .loader {
+            border: 6px solid #f3f3f3;
+            border-top: 6px solid #3498db;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+    <script>
+        // Auto redirect to generate endpoint
+        setTimeout(function() {
+            window.location.href = "{% url 'generate_tts' %}?text={{ text|urlencode }}";
+        }, 1000); // wait 1 sec then redirect
+    </script>
+</head>
+<body>
+    <h1>Processing your text...</h1>
+    <div class="loader"></div>
+    <p>Please wait while we generate your audio.</p>
+</body>
+</html>

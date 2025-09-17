@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Write Your Favourite Text</title>
+</head>
+<body>
+    <h1>Write Your Favourite Text</h1>
+    <form action="{% url 'processing' %}" method="get">
+        <textarea name="text" rows="5" cols="50" placeholder="Type here..."></textarea><br><br>
+
+        <!-- Voice Selection -->
+        <label for="voice">Choose Voice:</label>
+        <select name="voice" id="voice">
+            <option value="female" selected>Female</option>
+            <option value="male">Male</option>
+        </select><br><br>
+
+        <button type="submit">Convert to Speech</button>
+    </form>
+</body>
+</html>
